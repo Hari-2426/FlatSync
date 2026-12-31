@@ -1,0 +1,40 @@
+{
+  "info": {
+    "name": "FlatSync Households & Group Compatibility (Feature 10)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api/v1" },
+    { "key": "accessToken", "value": "" },
+    { "key": "householdId", "value": "" },
+    { "key": "requestId", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{accessToken}}", "type": "string" }]
+  },
+  "item": [
+    { "name": "Get My Household", "request": { "method": "GET", "url": "{{baseUrl}}/households/me" } },
+    {
+      "name": "Create Household",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/households",
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Sunrise Residency\",\n  \"city\": \"Bengaluru\",\n  \"locality\": \"BTM Layout\",\n  \"bhkConfiguration\": \"BHK_3\",\n  \"maximumMembers\": 3\n}" }
+      }
+    },
+    { "name": "Generate Invitation", "request": { "method": "POST", "url": "{{baseUrl}}/households/{{householdId}}/invitations" } },
+    { "name": "List Join Requests", "request": { "method": "GET", "url": "{{baseUrl}}/households/{{householdId}}/join-requests" } },
+    {
+      "name": "Approve Join Request",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/households/{{householdId}}/join-requests/{{requestId}}",
+        "body": { "mode": "raw", "raw": "{\n  \"action\": \"APPROVE\"\n}" }
+      }
+    },
+    { "name": "Get Activity Feed", "request": { "method": "GET", "url": "{{baseUrl}}/households/{{householdId}}/activity?limit=20" } }
+  ]
+}

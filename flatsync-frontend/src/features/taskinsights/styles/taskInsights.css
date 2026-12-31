@@ -1,0 +1,219 @@
+/* Household Task Contribution Insights */
+
+.ti-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ti-toolbar {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.ti-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ti-summary-item {
+  padding: 13px 15px;
+  border-radius: 12px;
+  background-color: #FFFFFF;
+  border: 1px solid #E6E8EB;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ti-summary-item__val {
+  font-size: 20px;
+  font-weight: 800;
+  color: #17191C;
+  font-variant-numeric: tabular-nums;
+}
+
+.ti-summary-item__label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #626870;
+}
+
+.ti-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 14px;
+}
+
+.ti-card {
+  padding: 18px 20px;
+  border-radius: 14px;
+  background-color: #FFFFFF;
+  border: 1px solid #E6E8EB;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ti-card__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: #17191C;
+}
+
+.ti-card__sub {
+  margin: -6px 0 0;
+  font-size: 12.5px;
+  color: #626870;
+}
+
+.ti-donut-wrap {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.ti-donut {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ti-donut__center {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+
+.ti-donut__center strong {
+  font-size: 20px;
+  font-weight: 800;
+  color: #17191C;
+}
+
+.ti-donut__center span {
+  font-size: 11px;
+  font-weight: 600;
+  color: #626870;
+}
+
+.ti-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+  color: #424850;
+}
+
+.ti-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ti-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.ti-swatch.is-done { background-color: #216A4B; }
+.ti-swatch.is-open { background-color: #A16207; }
+.ti-swatch.is-over { background-color: #B4533C; }
+
+.ti-future-note {
+  font-size: 12px;
+  color: #747B84;
+}
+
+.ti-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ti-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ti-bar-row__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ti-bar-row__who {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #17191C;
+}
+
+.ti-bar-row__val {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #626870;
+  font-variant-numeric: tabular-nums;
+}
+
+.ti-bar-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background-color: #E6E8EB;
+  overflow: hidden;
+}
+
+.ti-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background-color: #262B31;
+}
+
+.ti-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ti-cat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background-color: #FAFAFA;
+  border: 1px solid #E6E8EB;
+  font-size: 12.5px;
+  color: #424850;
+}
+
+.ti-cat-chip strong {
+  color: #17191C;
+}
+
+@media (max-width: 768px) {
+  .ti-summary-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ti-grid {
+    grid-template-columns: 1fr;
+  }
+}

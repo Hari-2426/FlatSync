@@ -1,0 +1,366 @@
+/* Task Filters, Grouped List, Item Row & Checkbox */
+
+.tk-filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tk-search-wrap {
+  position: relative;
+  flex: 1 1 220px;
+  max-width: 320px;
+}
+
+.tk-search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #747B84;
+  pointer-events: none;
+}
+
+.tk-search-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px 0 34px;
+  border-radius: 9px;
+  border: 1px solid #E6E8EB;
+  background-color: #FFFFFF;
+  color: #17191C;
+  font-family: var(--fs-font);
+  font-size: 13px;
+  outline: none;
+}
+
+.tk-search-input:focus {
+  border-color: #FF6855;
+}
+
+.tk-filter-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tk-select {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid #E6E8EB;
+  background-color: #FFFFFF;
+  color: #17191C;
+  font-family: var(--fs-font);
+  font-size: 12.5px;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+}
+
+.tk-select:focus {
+  border-color: #FF6855;
+}
+
+.tk-toggle-chip {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid #E6E8EB;
+  background-color: #FFFFFF;
+  color: #626870;
+  font-family: var(--fs-font);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tk-toggle-chip.is-active {
+  border-color: #FF6855;
+  background-color: #FFF0EE;
+  color: #C83E2B;
+}
+
+.tk-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.tk-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tk-group__head {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #626870;
+}
+
+.tk-group__head.is-overdue {
+  color: #B4533C;
+}
+
+.tk-group__count {
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background-color: #F3F4F6;
+  color: #424850;
+}
+
+.tk-list {
+  display: flex;
+  flex-direction: column;
+  background-color: #FFFFFF;
+  border: 1px solid #E6E8EB;
+  border-radius: 13px;
+  overflow: visible;
+}
+
+.tk-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-bottom: 1px solid #F3F4F6;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.tk-item:last-child {
+  border-bottom: none;
+}
+
+.tk-item:hover {
+  background-color: #FAFAFA;
+}
+
+.tk-item.is-completed {
+  background-color: #FAFAFA;
+}
+
+/* Interactive animated checkbox */
+.tk-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 1.8px solid #CFD5DC;
+  background-color: #FFFFFF;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.tk-check:hover:not(:disabled) {
+  border-color: #216A4B;
+}
+
+.tk-check.is-checked {
+  background-color: #216A4B;
+  border-color: #216A4B;
+}
+
+.tk-check:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tk-check__svg {
+  width: 15px;
+  height: 15px;
+}
+
+.tk-item__cat {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background-color: #F3F4F6;
+  border: 1px solid #E6E8EB;
+  color: #424850;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tk-item__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tk-item__title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.tk-item__title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #17191C;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tk-item__title.is-struck {
+  text-decoration: line-through;
+  color: #747B84;
+  font-weight: 500;
+}
+
+.tk-pri-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.tk-pri-dot.is-low { background-color: #747B84; }
+.tk-pri-dot.is-medium { background-color: #A16207; }
+.tk-pri-dot.is-high { background-color: #B4533C; }
+
+.tk-swap-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background-color: #FFF0EE;
+  color: #C83E2B;
+  white-space: nowrap;
+}
+
+.tk-item__meta {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: #626870;
+}
+
+.tk-item__meta .is-overdue-text {
+  color: #B4533C;
+  font-weight: 600;
+}
+
+.tk-rec-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tk-item__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.tk-menu-wrap {
+  position: relative;
+}
+
+.tk-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  min-width: 160px;
+  padding: 5px;
+  border-radius: 10px;
+  background-color: #FFFFFF;
+  border: 1px solid #E6E8EB;
+  box-shadow: 0 12px 28px rgba(17, 24, 39, 0.12);
+  z-index: 80;
+}
+
+.tk-menu__item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  font-family: var(--fs-font);
+  font-size: 13px;
+  font-weight: 600;
+  color: #17191C;
+  cursor: pointer;
+  text-align: left;
+}
+
+.tk-menu__item:hover {
+  background-color: #F3F4F6;
+}
+
+.tk-menu__item.is-danger {
+  color: #DC2626;
+}
+
+.tk-menu__item.is-danger:hover {
+  background-color: #FEE2E2;
+}
+
+.tk-empty-box {
+  padding: 40px 24px;
+  border-radius: 14px;
+  background-color: #FFFFFF;
+  border: 1px dashed #DDE1E5;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.tk-empty-box__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #17191C;
+}
+
+.tk-empty-box__desc {
+  margin: 0;
+  max-width: 360px;
+  font-size: 13.5px;
+  color: #626870;
+}
+
+@media (max-width: 640px) {
+  .tk-search-wrap {
+    max-width: none;
+    flex-basis: 100%;
+  }
+  .tk-item {
+    gap: 9px;
+    padding: 11px 12px;
+  }
+  .tk-item__cat {
+    display: none;
+  }
+}

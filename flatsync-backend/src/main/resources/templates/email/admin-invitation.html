@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Welcome to FlatSync Administration</title></head>
+<body style="margin:0;padding:0;background:#F7F8FA;font-family:'Segoe UI',Arial,sans-serif;color:#17191C;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:32px 16px;">
+    <tr><td align="center">
+      <table role="presentation" width="560" cellspacing="0" cellpadding="0" style="max-width:560px;background:#FFFFFF;border:1px solid #E6E8EB;border-radius:16px;padding:36px 32px;">
+        <tr><td style="padding-bottom:20px;border-bottom:1px solid #E6E8EB;">
+          <span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#FF6855;margin-right:8px;vertical-align:middle;"></span>
+          <strong style="font-size:17px;color:#17191C;vertical-align:middle;">FlatSync Administration</strong>
+        </td></tr>
+        <tr><td style="padding-top:24px;">
+          <h1 style="margin:0 0 12px;font-size:22px;font-weight:700;color:#17191C;">Welcome to FlatSync Administration</h1>
+          <p style="margin:0 0 14px;font-size:15px;line-height:1.55;color:#17191C;">Hello <span th:text="${fullName}">Administrator</span>,</p>
+          <p style="margin:0 0 14px;font-size:15px;line-height:1.55;color:#626870;">You have been invited to join FlatSync as an Administrator. Please create your password to activate your administrator account.</p>
+          <p style="margin:24px 0;">
+            <a th:href="${activationUrl}" style="display:inline-block;background:#262B31;color:#FFFFFF;text-decoration:none;font-size:14px;font-weight:600;padding:12px 24px;border-radius:10px;">Set Your Password</a>
+          </p>
+          <p style="margin:0 0 10px;font-size:13px;line-height:1.5;color:#626870;">This invitation expires in <strong th:text="${expiryHours}">24</strong> hours and can only be used once.</p>
+          <p style="margin:0;font-size:13px;line-height:1.5;color:#626870;">If you were not expecting this invitation, please ignore this email.</p>
+        </td></tr>
+        <tr><td style="padding-top:24px;margin-top:24px;border-top:1px solid #E6E8EB;font-size:12px;color:#747B84;">
+          Team FlatSync · Security Notice: We never send passwords by email.
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>

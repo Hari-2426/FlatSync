@@ -1,0 +1,35 @@
+/* Balances & Debt Simplification */
+.bl-wrap { display: flex; flex-direction: column; gap: 14px; }
+.bl-card { padding: 18px 20px; border-radius: 14px; background-color: #FFFFFF; border: 1px solid #E6E8EB; display: flex; flex-direction: column; gap: 14px; }
+.bl-card__title { margin: 0; font-size: 15px; font-weight: 800; color: #17191C; }
+.bl-hero { display: flex; align-items: center; gap: 12px; }
+.bl-settled-icon { color: #216A4B; flex-shrink: 0; }
+.bl-hero__title { margin: 0; font-size: 20px; font-weight: 800; color: #17191C; }
+.bl-hero__title.is-pos, .bl-hero__title.is-zero { color: #216A4B; }
+.bl-hero__title.is-neg { color: #B4533C; }
+.bl-hero__sub { margin: 2px 0 0; font-size: 13px; color: #626870; }
+
+.bl-list, .bl-sugg-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.bl-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #F3F4F6; }
+.bl-row:last-child { border-bottom: none; }
+.bl-row__who { display: flex; align-items: center; gap: 10px; }
+.bl-row__name { font-size: 13.5px; color: #17191C; }
+.bl-row__sub { margin: 1px 0 0; font-size: 12px; color: #626870; }
+.bl-row__net { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.bl-row__net.is-pos, .bl-row__net.is-zero { color: #216A4B; }
+.bl-row__net.is-neg { color: #B4533C; }
+
+.bl-sugg-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid #F3F4F6; flex-wrap: wrap; }
+.bl-sugg-row:last-child { border-bottom: none; }
+.bl-sugg-who { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.bl-sugg-text { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; color: #17191C; }
+.bl-sugg-right { display: flex; align-items: center; gap: 10px; }
+.bl-sugg-amt { text-align: right; font-variant-numeric: tabular-nums; }
+.bl-sugg-amt strong { display: block; font-size: 14.5px; color: #17191C; }
+.bl-sugg-amt span { font-size: 11.5px; color: #A16207; font-weight: 600; }
+
+.bl-accordion { border: 1px solid #E6E8EB; border-radius: 12px; background-color: #FFFFFF; overflow: hidden; }
+.bl-accordion__trigger { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border: none; background: transparent; font-family: var(--fs-font); font-size: 13px; font-weight: 700; color: #17191C; cursor: pointer; }
+.bl-accordion__body { padding: 0 16px 14px; font-size: 13px; line-height: 1.5; color: #424850; display: flex; flex-direction: column; gap: 8px; }
+.bl-accordion__body p { margin: 0; }
+.bl-note { color: #626870; font-size: 12.5px; }

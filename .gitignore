@@ -1,0 +1,98 @@
+# ==============================================================================
+# FlatSync Monorepo — Root .gitignore
+# ==============================================================================
+
+# Java & Maven
+target/
+*.class
+*.log
+hs_err_pid*
+replay_pid*
+!.mvn/wrapper/maven-wrapper.jar
+
+# React, Node & Vite
+node_modules/
+dist/
+dist-ssr/
+build/
+.vite/
+coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.local
+
+# Environment Variables & Secrets (NEVER commit real values)
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Spring Boot Local Configuration
+application-local.properties
+application-local.yml
+application-local.yaml
+application-secrets.properties
+application-secrets.yml
+application-secrets.yaml
+**/src/main/resources/application-local.properties
+**/src/main/resources/application-local.yml
+**/src/main/resources/application-local.yaml
+**/src/main/resources/application-secrets.properties
+**/src/main/resources/application-secrets.yml
+**/src/main/resources/application-secrets.yaml
+
+# Uploaded User & Property Files
+uploads/
+avatars/
+temporary-uploads/
+flatsync-backend/uploads/
+
+# Sensitive Certificates, Keys & Database Exports
+*.pem
+*.key
+*.p12
+*.jks
+*.pfx
+*.dump
+*.backup
+*.sql.gz
+*.sql.zip
+
+# IDE & Editor Files
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.iws
+*.iml
+*.ipr
+.classpath
+.project
+.settings/
+.metadata/
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# Temporary, Backup & Runtime Files
+*.tmp
+*.bak
+*.swp
+*.swo
+*.pid
+*.orig
+*.rej
+
+# Local-only Archives & QA Artifacts
+FlatSync-images.zip
+*.postman_environment.json
+!*.postman_environment.example.json
+qa-*.json
+qa-*.txt
+tmp-*.json
+scratch/
+browser_evidence/

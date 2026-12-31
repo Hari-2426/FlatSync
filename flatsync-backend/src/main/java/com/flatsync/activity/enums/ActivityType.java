@@ -1,0 +1,14 @@
+package com.flatsync.activity.enums;
+
+public enum ActivityType {
+    LISTING_DRAFT_CREATED,
+    LISTING_PUBLISHED,
+    LISTING_UPDATED,
+    LISTING_PAUSED,
+    LISTING_RESUMED,
+    LISTING_OCCUPIED,
+    LISTING_EXPIRED,
+    EMAIL_VERIFIED,
+    PASSWORD_CHANGED,
+    PASSWORD_RESET
+}

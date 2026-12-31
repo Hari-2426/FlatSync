@@ -1,0 +1,17 @@
+{
+  "info": {
+    "name": "FlatSync — Feature 11 Expenses, Balances & Settlements",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api/v1" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    { "name": "List Expenses", "request": { "method": "GET", "url": "{{baseUrl}}/expenses", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }] } },
+    { "name": "Preview Equal Split", "request": { "method": "POST", "url": "{{baseUrl}}/expenses/preview", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"totalAmount\": 2000,\n  \"splitType\": \"EQUAL\",\n  \"participants\": []\n}" } } },
+    { "name": "My Balances & Suggestions", "request": { "method": "GET", "url": "{{baseUrl}}/balances/me", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }] } },
+    { "name": "List Settlements", "request": { "method": "GET", "url": "{{baseUrl}}/settlements", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }] } },
+    { "name": "Expense Insights", "request": { "method": "GET", "url": "{{baseUrl}}/expenses/reports/summary?scope=PERSONAL&months=6", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }] } }
+  ]
+}

@@ -1,0 +1,103 @@
+/* Task Swap Workflow */
+
+.ts-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ts-card {
+  padding: 13px 15px;
+  border-radius: 12px;
+  background-color: #FFFFFF;
+  border: 1px solid #FFD8D3;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.ts-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ts-card__people {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ts-card__headline {
+  margin: 0;
+  font-size: 13.5px;
+  color: #17191C;
+}
+
+.ts-card__pair {
+  margin: 2px 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #626870;
+}
+
+.ts-card__msg {
+  margin: 0;
+  font-size: 12.5px;
+  color: #424850;
+  font-style: italic;
+}
+
+.ts-card__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.ts-status {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: #FFF0EE;
+  color: #C83E2B;
+}
+
+.ts-members {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ts-task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ts-task-opt {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ts-task-opt strong {
+  font-size: 13px;
+  color: #17191C;
+}
+
+.ts-task-opt span {
+  font-size: 12px;
+  color: #626870;
+}

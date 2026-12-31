@@ -1,0 +1,35 @@
+# ==============================================================================
+# FlatSync Backend — Local Development Configuration Template
+# ==============================================================================
+# Copy this file to `application-local.properties` in the same directory
+# and fill in your real values. NEVER commit `application-local.properties`.
+# ==============================================================================
+
+# 1. PostgreSQL / Neon Connection
+spring.datasource.url=jdbc:postgresql://<your-neon-host>/<your-database>?sslmode=require
+spring.datasource.username=<your-neon-username>
+spring.datasource.password=<your-neon-password>
+
+# 2. SMTP Email Delivery (use a 16-character Gmail App Password, NOT your account password)
+spring.mail.host=smtp.gmail.com
+spring.mail.port=587
+spring.mail.username=<your-gmail-address>
+spring.mail.password=<your-16-char-app-password>
+app.mail.from=<your-gmail-address>
+
+# 3. Cryptographic Signing Secrets (generate with: openssl rand -base64 48)
+app.security.jwt.secret=<replace-with-base64-secret-at-least-32-bytes>
+app.otp.hmac-secret=<replace-with-base64-secret-at-least-32-bytes>
+
+# 4. Frontend URLs & CORS (both user app and independent admin portal)
+app.frontend-url=http://localhost:5173
+app.admin-frontend-url=http://localhost:5174
+app.cors.allowed-origins=http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174
+
+# 5. Optional: One-Time Super Admin Bootstrap (leave disabled after initial creation)
+# Prefer supplying these via OS environment variables instead of saving them here:
+#   FLATSYNC_SUPER_ADMIN_BOOTSTRAP_ENABLED=false
+#   FLATSYNC_SUPER_ADMIN_NAME=
+#   FLATSYNC_SUPER_ADMIN_EMAIL=
+#   FLATSYNC_SUPER_ADMIN_PASSWORD=
+app.super-admin.enabled=false

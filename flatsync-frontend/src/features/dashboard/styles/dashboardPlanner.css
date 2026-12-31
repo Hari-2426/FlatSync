@@ -1,0 +1,351 @@
+/* Section 4 — Weekly Planner (7-Day Mon–Sun Strip + Selected Day Tasks) */
+
+.db-planner-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.db-planner-range {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fs-text-secondary);
+  margin-right: 4px;
+}
+
+.db-planner-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 1px solid var(--fs-border);
+  background-color: var(--fs-surface);
+  color: var(--fs-icon);
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.db-planner-nav-btn:hover {
+  background-color: var(--fs-surface-secondary);
+  border-color: var(--fs-border-strong);
+}
+
+.db-planner-today-btn {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--fs-border);
+  background-color: var(--fs-surface);
+  color: var(--fs-text);
+  font-family: var(--fs-font);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.db-planner-today-btn:hover {
+  background-color: var(--fs-surface-secondary);
+  border-color: var(--fs-border-strong);
+}
+
+/* Seven-day horizontal strip */
+.db-week-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--fs-border);
+}
+
+.db-day-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 76px;
+  padding: 10px 4px;
+  border-radius: 13px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--fs-text);
+  font-family: var(--fs-font);
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+}
+
+.db-day-cell:hover {
+  background-color: var(--fs-surface-secondary);
+}
+
+.db-day-cell.is-today {
+  border-color: var(--fs-accent);
+}
+
+.db-day-cell.is-selected {
+  background-color: var(--fs-accent-soft);
+  border-color: var(--fs-accent-border);
+}
+
+.db-day-cell.is-today.is-selected {
+  border-color: var(--fs-accent);
+}
+
+.db-day-cell__abbr {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--fs-text-secondary);
+  letter-spacing: 0.01em;
+}
+
+.db-day-cell.is-selected .db-day-cell__abbr {
+  color: var(--fs-accent-text);
+}
+
+.db-day-cell__num {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--fs-text);
+}
+
+.db-day-cell__indicators {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 14px;
+}
+
+.db-day-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--fs-accent);
+}
+
+.db-day-dot.is-overdue {
+  background-color: var(--fs-danger-text);
+}
+
+.db-day-count {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--fs-text-secondary);
+  line-height: 1;
+}
+
+.db-day-check {
+  color: var(--fs-success-text);
+  display: inline-flex;
+}
+
+/* Selected day responsibilities */
+.db-day-detail {
+  padding: 18px 22px 20px;
+}
+
+.db-day-detail__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.db-day-detail__title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--fs-text);
+}
+
+.db-day-detail__meta {
+  font-size: 12.5px;
+  color: var(--fs-text-secondary);
+  font-weight: 500;
+}
+
+.db-task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.db-task-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--fs-border);
+}
+
+.db-task-row:last-child {
+  border-bottom: none;
+  padding-bottom: 2px;
+}
+
+.db-task-row__left {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.db-check-btn {
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 7px;
+  border: 1.5px solid var(--fs-border-strong);
+  background-color: var(--fs-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+  color: #FFFFFF;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.db-check-btn:hover:not(:disabled) {
+  border-color: var(--fs-success-text);
+}
+
+.db-check-btn.is-checked {
+  background-color: var(--fs-success-text);
+  border-color: var(--fs-success-text);
+}
+
+.db-check-btn.is-projected {
+  border-style: dashed;
+  border-color: var(--fs-silver);
+  background-color: var(--fs-surface-secondary);
+  color: var(--fs-icon-muted);
+  cursor: not-allowed;
+}
+
+.db-task-info {
+  min-width: 0;
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--fs-font);
+}
+
+.db-task-info:disabled {
+  cursor: default;
+}
+
+.db-task-title-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.db-task-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--fs-text);
+  line-height: 1.35;
+}
+
+.db-task-row.is-completed .db-task-title {
+  text-decoration: line-through;
+  color: var(--fs-text-muted);
+}
+
+.db-task-sub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--fs-text-secondary);
+}
+
+.db-task-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.db-task-pill.is-high {
+  background-color: var(--fs-danger-bg);
+  color: var(--fs-danger-text);
+}
+
+.db-task-pill.is-overdue {
+  background-color: var(--fs-danger-bg);
+  color: var(--fs-danger-text);
+}
+
+.db-task-pill.is-projected {
+  background-color: var(--fs-surface-secondary);
+  color: var(--fs-text-secondary);
+}
+
+.db-task-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.db-day-empty {
+  padding: 20px 0 8px;
+  font-size: 14px;
+  color: var(--fs-text-secondary);
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .db-week-grid {
+    gap: 4px;
+    padding: 12px 10px;
+  }
+
+  .db-day-cell {
+    min-height: 64px;
+    padding: 7px 2px;
+    border-radius: 10px;
+  }
+
+  .db-day-cell__abbr {
+    font-size: 10.5px;
+  }
+
+  .db-day-cell__num {
+    font-size: 14.5px;
+  }
+
+  .db-day-detail {
+    padding: 15px 16px 18px;
+  }
+
+  .db-task-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .db-task-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

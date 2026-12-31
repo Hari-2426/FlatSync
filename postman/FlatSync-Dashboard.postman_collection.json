@@ -1,0 +1,59 @@
+{
+  "info": {
+    "name": "FlatSync — Feature 13 Dashboard",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Authenticated aggregation endpoints for the FlatSync Personalised Dashboard."
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api/v1" },
+    { "key": "accessToken", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{accessToken}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Get Initial Dashboard",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/dashboard?months=6&scope=PERSONAL&timezone=Asia/Kolkata"
+      }
+    },
+    {
+      "name": "Get Daily Summary",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/dashboard/summary?timezone=Asia/Kolkata"
+      }
+    },
+    {
+      "name": "Get Attention Items",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/dashboard/attention?page=0&size=5&expand=false"
+      }
+    },
+    {
+      "name": "Get Financial Overview (My Spending 6M)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/dashboard/financial?months=6&scope=PERSONAL"
+      }
+    },
+    {
+      "name": "Get Financial Overview (Household 12M)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/dashboard/financial?months=12&scope=HOUSEHOLD"
+      }
+    },
+    {
+      "name": "Get Weekly Planner",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/dashboard/planner?weekStart=2026-12-28"
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign-in Verification Code</title></head>
+<body style="margin:0;padding:0;background:#F7F8FA;font-family:'Segoe UI',Arial,sans-serif;color:#17191C;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:32px 16px;">
+    <tr><td align="center">
+      <table role="presentation" width="520" cellspacing="0" cellpadding="0" style="max-width:520px;background:#FFFFFF;border:1px solid #E6E8EB;border-radius:16px;padding:36px 32px;">
+        <tr><td style="padding-bottom:18px;border-bottom:1px solid #E6E8EB;">
+          <span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#FF6855;margin-right:8px;vertical-align:middle;"></span>
+          <strong style="font-size:17px;color:#17191C;vertical-align:middle;">FlatSync Administration</strong>
+        </td></tr>
+        <tr><td style="padding-top:22px;">
+          <h1 style="margin:0 0 10px;font-size:20px;font-weight:700;color:#17191C;">Verify your identity</h1>
+          <p style="margin:0 0 16px;font-size:14.5px;line-height:1.55;color:#626870;">Hello <span th:text="${fullName}">Administrator</span>, use the verification code below to complete your sign-in to FlatSync Administration.</p>
+          <div style="background:#FFF0EE;border:1px solid #F6C5BE;border-radius:12px;padding:18px;text-align:center;margin:20px 0;">
+            <span th:text="${otp}" style="font-size:30px;font-weight:700;letter-spacing:8px;color:#17191C;">000000</span>
+          </div>
+          <p style="margin:0 0 8px;font-size:13px;color:#626870;">This code expires in <strong th:text="${expirationMinutes}">5</strong> minutes.</p>
+          <p style="margin:0;font-size:13px;color:#626870;">If you did not attempt to sign in, change your password immediately and contact the Super Admin.</p>
+        </td></tr>
+        <tr><td style="padding-top:22px;border-top:1px solid #E6E8EB;font-size:12px;color:#747B84;">Team FlatSync</td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>

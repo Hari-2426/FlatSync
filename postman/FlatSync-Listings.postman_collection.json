@@ -1,0 +1,25 @@
+{
+  "info": {
+    "name": "FlatSync Listings API (Phase 5)",
+    "description": "7-step listing creation, draft auto-save, image management, revision editing, preview, publication, and lifecycle management.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api/v1" },
+    { "key": "accessToken", "value": "" },
+    { "key": "listingId", "value": "" }
+  ],
+  "item": [
+    { "name": "1. Create Draft", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/listings/drafts", "body": { "mode": "raw", "raw": "{\"listingTitle\":\"Spacious 2 BHK in Gachibowli\",\"listingType\":\"ENTIRE_FLAT\",\"city\":\"Hyderabad\"}" } } },
+    { "name": "2. Get Draft", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/listings/{{listingId}}/draft" } },
+    { "name": "3. Save Property", "request": { "method": "PUT", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/listings/{{listingId}}/property", "body": { "mode": "raw", "raw": "{\"listingType\":\"ENTIRE_FLAT\",\"propertyType\":\"APARTMENT\",\"listingTitle\":\"Spacious 2 BHK flat near Gachibowli\",\"bhkConfiguration\":\"BHK_2\",\"bedrooms\":2,\"bathrooms\":2,\"vacancies\":1,\"furnishingStatus\":\"FULLY_FURNISHED\",\"availableImmediately\":true,\"description\":\"Sunlit corner flat with balcony, modular kitchen, fast Wi-Fi, and power backup.\"}" } } },
+    { "name": "4. Save Location", "request": { "method": "PUT", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/listings/{{listingId}}/location", "body": { "mode": "raw", "raw": "{\"country\":\"India\",\"state\":\"Telangana\",\"city\":\"Hyderabad\",\"locality\":\"Gachibowli\",\"addressLine1\":\"Flat 402\",\"pinCode\":\"500032\"}" } } },
+    { "name": "5. Save Pricing", "request": { "method": "PUT", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/listings/{{listingId}}/pricing", "body": { "mode": "raw", "raw": "{\"pricingBasis\":\"WHOLE_PROPERTY\",\"monthlyRent\":22000,\"securityDeposit\":44000,\"maintenanceCharges\":2000,\"electricityChargeType\":\"AS_PER_USAGE\",\"waterChargeType\":\"INCLUDED\"}" } } },
+    { "name": "6. Amenity Catalog", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/listings/amenities" } },
+    { "name": "7. Save Amenities", "request": { "method": "PUT", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/listings/{{listingId}}/amenities", "body": { "mode": "raw", "raw": "{\"amenityCodes\":[\"WIFI\",\"LIFT\",\"CAR_PARKING\"]}" } } },
+    { "name": "8. Preview Listing", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/listings/{{listingId}}/preview?draft=true" } },
+    { "name": "9. Publish Listing", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/listings/{{listingId}}/publish", "body": { "mode": "raw", "raw": "{\"termsConfirmed\":true}" } } },
+    { "name": "10. My Listings", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/listings/me?page=0&size=12" } },
+    { "name": "11. Update Status", "request": { "method": "PATCH", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/listings/{{listingId}}/status", "body": { "mode": "raw", "raw": "{\"status\":\"PAUSED\"}" } } }
+  ]
+}

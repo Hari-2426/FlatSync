@@ -1,0 +1,15 @@
+package com.flatsync.household.enums;
+
+public enum HouseholdActivityType {
+    HOUSEHOLD_CREATED,
+    HOUSEHOLD_UPDATED,
+    HOUSEHOLD_ARCHIVED,
+    LISTING_LINKED,
+    LISTING_UNLINKED,
+    MEMBER_JOINED,
+    MEMBER_LEFT,
+    MEMBER_REMOVED,
+    RULES_UPDATED,
+    ADMIN_TRANSFER_REQUESTED,
+    ADMIN_TRANSFERRED
+}

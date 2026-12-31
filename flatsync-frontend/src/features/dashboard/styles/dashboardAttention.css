@@ -1,0 +1,268 @@
+/* Section 2 — Needs Your Attention */
+
+.db-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background-color: var(--fs-accent-soft);
+  color: var(--fs-accent-text);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.db-count-badge.is-zero {
+  background-color: var(--fs-surface-secondary);
+  color: var(--fs-text-secondary);
+}
+
+.db-att-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.db-att-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--fs-border);
+  transition: background-color 0.16s ease;
+}
+
+.db-att-row:last-child {
+  border-bottom: none;
+}
+
+.db-att-row:hover {
+  background-color: #FCFCFD;
+}
+
+.db-att-row__left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1;
+}
+
+.db-att-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background-color: var(--fs-surface-secondary);
+  color: var(--fs-icon);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.db-att-icon.is-overdue {
+  background-color: var(--fs-danger-bg);
+  color: var(--fs-danger-text);
+}
+
+.db-att-icon.is-financial {
+  background-color: var(--fs-accent-soft);
+  color: var(--fs-accent-text);
+}
+
+.db-att-icon.is-household {
+  background-color: var(--fs-surface-secondary);
+  color: var(--fs-primary);
+}
+
+.db-att-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.db-att-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.db-att-title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--fs-text);
+  line-height: 1.35;
+}
+
+.db-att-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  letter-spacing: 0.01em;
+}
+
+.db-att-tag.is-overdue {
+  background-color: var(--fs-danger-bg);
+  color: var(--fs-danger-text);
+}
+
+.db-att-tag.is-financial {
+  background-color: var(--fs-accent-soft);
+  color: var(--fs-accent-text);
+}
+
+.db-att-sub {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  color: var(--fs-text-secondary);
+  line-height: 1.4;
+}
+
+.db-att-meta {
+  font-size: 12px;
+  color: var(--fs-text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.db-att-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.db-att-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border-top: 1px solid var(--fs-border);
+  background-color: #FCFCFD;
+}
+
+.db-att-expand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  color: var(--fs-text);
+  font-family: var(--fs-font);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 8px;
+  transition: color 0.16s ease, background-color 0.16s ease;
+}
+
+.db-att-expand:hover {
+  color: var(--fs-accent-text);
+  background-color: var(--fs-surface-secondary);
+}
+
+.db-att-empty {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 22px;
+}
+
+.db-att-empty__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: var(--fs-success-bg);
+  color: var(--fs-success-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.db-att-empty__title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--fs-text);
+}
+
+.db-att-empty__sub {
+  margin: 1px 0 0;
+  font-size: 13px;
+  color: var(--fs-text-secondary);
+}
+
+/* Inline response modal for quick review (swap / join / transfer) */
+.db-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(23, 25, 28, 0.36);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 110;
+}
+
+.db-modal-card {
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--fs-surface);
+  border: 1px solid var(--fs-border);
+  border-radius: 18px;
+  padding: 22px 24px;
+  box-shadow: var(--fs-shadow-md);
+}
+
+.db-modal-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--fs-text);
+}
+
+.db-modal-body {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--fs-text-secondary);
+}
+
+.db-modal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 680px) {
+  .db-att-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px 16px;
+  }
+
+  .db-att-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .db-att-meta {
+    order: 1;
+  }
+
+  .db-att-right button,
+  .db-att-right a {
+    order: 2;
+  }
+}

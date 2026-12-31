@@ -1,0 +1,17 @@
+{
+  "info": {
+    "name": "FlatSync — Feature 12 Household Tasks & Rotation",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api/v1" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    { "name": "List My Tasks", "request": { "method": "GET", "url": "{{baseUrl}}/tasks?scope=MINE", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }] } },
+    { "name": "Create Task", "request": { "method": "POST", "url": "{{baseUrl}}/tasks", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"title\": \"Clean the kitchen\",\n  \"category\": \"KITCHEN_CLEANING\",\n  \"priority\": \"MEDIUM\",\n  \"assignmentChoice\": \"SELF\"\n}" } } },
+    { "name": "List Schedules", "request": { "method": "GET", "url": "{{baseUrl}}/task-schedules", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }] } },
+    { "name": "List Swaps", "request": { "method": "GET", "url": "{{baseUrl}}/task-swaps", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }] } },
+    { "name": "Insights Summary", "request": { "method": "GET", "url": "{{baseUrl}}/tasks/reports/summary?period=THIS_MONTH", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }] } }
+  ]
+}

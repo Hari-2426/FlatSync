@@ -1,0 +1,69 @@
+{
+  "info": {
+    "name": "FlatSync Dashboard, Recently Viewed & Activities API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api/v1" },
+    { "key": "accessToken", "value": "" },
+    { "key": "listingId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Get Personalized Dashboard",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/dashboard"
+      }
+    },
+    {
+      "name": "Refresh Dashboard Recommendations (Kurnool)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/dashboard/recommendations?city=Kurnool&limit=6"
+      }
+    },
+    {
+      "name": "Record Property View",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/recently-viewed/{{listingId}}"
+      }
+    },
+    {
+      "name": "Get Recently Viewed",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/recently-viewed?page=0&size=12"
+      }
+    },
+    {
+      "name": "Remove One Recently Viewed",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/recently-viewed/{{listingId}}"
+      }
+    },
+    {
+      "name": "Clear All Recently Viewed",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/recently-viewed"
+      }
+    },
+    {
+      "name": "Get Recent Activities",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/activities/recent?limit=5"
+      }
+    }
+  ]
+}

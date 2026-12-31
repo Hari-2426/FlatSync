@@ -1,0 +1,72 @@
+/* Join Requests */
+.hh-req-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hh-req-card {
+  padding: 16px;
+  border-radius: 12px;
+  background-color: #FAFAFA;
+  border: 1px solid #E6E8EB;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hh-req-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.hh-req-card__person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hh-req-card__name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #17191C;
+}
+
+.hh-req-card__meta {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: #626870;
+}
+
+.hh-req-card__msg {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background-color: #FFFFFF;
+  border: 1px solid #E6E8EB;
+  font-size: 13.5px;
+  color: #17191C;
+  line-height: 1.45;
+}
+
+.hh-req-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hh-req-card__links,
+.hh-req-card__btns {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hh-req-card__btns {
+  gap: 8px;
+}

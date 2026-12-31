@@ -1,0 +1,275 @@
+/* ==========================================================================
+   Feature 13 — Personalised Dashboard (Strict Full-Width Vertical Layout)
+   Silver & Poppy Design System · Solid Surfaces · No Gradients · No Sidebars
+   ========================================================================== */
+
+.db-page {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  color: var(--fs-text);
+  font-family: var(--fs-font);
+}
+
+.db-section {
+  width: 100%;
+  min-width: 0;
+}
+
+.db-section__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.db-section__title-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.db-section__title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--fs-text);
+  line-height: 1.3;
+}
+
+.db-section__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--fs-text-secondary);
+  text-decoration: none;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.db-section__link:hover {
+  color: var(--fs-accent-text);
+}
+
+.db-section__link:hover svg {
+  transform: translateX(2px);
+}
+
+.db-section__link svg {
+  transition: transform 0.18s ease;
+}
+
+.db-surface {
+  width: 100%;
+  background-color: var(--fs-surface);
+  border: 1px solid var(--fs-border);
+  border-radius: 18px;
+  box-shadow: var(--fs-shadow-xs);
+  overflow: hidden;
+}
+
+/* Error / partial failure alert (never disguised as ₹0 or empty) */
+.db-error-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  background-color: var(--fs-surface);
+  border: 1px solid var(--fs-danger-border);
+  border-radius: 16px;
+  color: var(--fs-danger-text);
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+
+.db-error-box__retry {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--fs-border-strong);
+  background-color: var(--fs-surface);
+  color: var(--fs-text);
+  font-family: var(--fs-font);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+
+.db-error-box__retry:hover {
+  background-color: var(--fs-surface-secondary);
+}
+
+/* Buttons scoped cleanly to Dashboard */
+.db-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--fs-primary);
+  background-color: var(--fs-primary);
+  color: #FFFFFF;
+  font-family: var(--fs-font);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, transform 0.12s ease;
+}
+
+.db-btn-primary:hover:not(:disabled) {
+  background-color: var(--fs-primary-hover);
+}
+
+.db-btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.db-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.db-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--fs-border-strong);
+  background-color: var(--fs-surface);
+  color: var(--fs-text);
+  font-family: var(--fs-font);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+
+.db-btn-secondary:hover:not(:disabled) {
+  background-color: var(--fs-surface-secondary);
+  border-color: var(--fs-text-secondary);
+}
+
+.db-btn-secondary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.db-btn-danger-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--fs-danger-border);
+  background-color: var(--fs-surface);
+  color: var(--fs-danger-text);
+  font-family: var(--fs-font);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s ease;
+}
+
+.db-btn-danger-outline:hover:not(:disabled) {
+  background-color: var(--fs-danger-bg);
+}
+
+/* Dashboard Undo / Feedback Toast */
+.db-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 120;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background-color: var(--fs-primary);
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 500;
+  box-shadow: var(--fs-shadow-md);
+  max-width: calc(100vw - 32px);
+}
+
+.db-toast.is-error {
+  background-color: var(--fs-danger-text);
+}
+
+.db-toast__undo {
+  border: none;
+  background: transparent;
+  color: #FFA69B;
+  font-family: var(--fs-font);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.db-toast__undo:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Skeleton loading states */
+@keyframes dbPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.db-skel {
+  background-color: var(--fs-surface-secondary);
+  border-radius: 8px;
+  animation: dbPulse 1.5s ease-in-out infinite;
+}
+
+.db-skel-surface {
+  background-color: var(--fs-surface);
+  border: 1px solid var(--fs-border);
+  border-radius: 18px;
+  padding: 22px 24px;
+}
+
+@media (max-width: 768px) {
+  .db-page {
+    gap: 24px;
+  }
+
+  .db-section__title {
+    font-size: 17.5px;
+  }
+
+  .db-surface {
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .db-page {
+    gap: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .db-skel {
+    animation: none;
+  }
+}

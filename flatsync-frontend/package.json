@@ -1,0 +1,26 @@
+{
+  "name": "flatsync-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "FlatSync — Premium flat discovery, flatmate matching, and shared living management platform.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.2.5",
+    "@stomp/stompjs": "^7.5.0",
+    "framer-motion": "^15.0.3",
+    "lucide-react": "^0.469.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.18.8",
+    "recharts": "^3.11.3"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.5"
+  }
+}

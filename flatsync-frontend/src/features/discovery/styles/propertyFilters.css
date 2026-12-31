@@ -1,0 +1,173 @@
+/* ==========================================================================
+   FlatSync Advanced Filter Modal (Centered desktop, bottom sheet on mobile)
+   ========================================================================== */
+
+.fd-modal-root {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.fd-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(23, 25, 28, 0.42);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.fd-modal-panel {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 580px;
+  max-height: min(86vh, 780px);
+  background-color: #FFFFFF;
+  border-radius: 20px;
+  border: 1px solid #E6E8EB;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
+}
+
+.fd-modal-panel:focus {
+  outline: none;
+}
+
+.fd-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+  border-bottom: 1px solid #E6E8EB;
+  flex-shrink: 0;
+}
+
+.fd-modal-title {
+  font-size: 18px;
+  font-weight: 750;
+  color: #17191C;
+}
+
+.fd-modal-body {
+  padding: 18px 22px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.fd-fsec {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #F3F4F6;
+}
+
+.fd-fsec:last-child {
+  border-bottom: none;
+  padding-bottom: 4px;
+}
+
+.fd-fsec__title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #17191C;
+}
+
+.fd-fgrid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.fd-fgrid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.fd-fchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fd-fchip {
+  padding: 7px 12px;
+  min-height: 36px;
+  border-radius: 9px;
+  border: 1px solid #DDE1E5;
+  background-color: #FFFFFF;
+  color: #17191C;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.fd-fchip:hover {
+  border-color: #262B31;
+}
+
+.fd-fchip.is-selected {
+  border-color: #FF6855;
+  background-color: #FFF0EE;
+}
+
+.fd-fchecks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 2px;
+}
+
+.fd-modal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 22px max(14px, env(safe-area-inset-bottom));
+  border-top: 1px solid #E6E8EB;
+  background-color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.fd-btn-charcoal {
+  background-color: #262B31;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 22px;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.fd-btn-charcoal:hover {
+  background-color: #15191D;
+}
+
+@media (max-width: 640px) {
+  .fd-modal-root {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .fd-modal-panel {
+    max-width: 100%;
+    max-height: 92vh;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .fd-fgrid-2,
+  .fd-fgrid-3 {
+    grid-template-columns: 1fr;
+  }
+}

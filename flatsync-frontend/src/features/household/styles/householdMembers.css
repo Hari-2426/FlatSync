@@ -1,0 +1,81 @@
+/* Household Member List & Cards */
+.hh-member-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hh-member-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background-color: #FAFAFA;
+  border: 1px solid #E6E8EB;
+  flex-wrap: wrap;
+}
+
+.hh-member-card__main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 200px;
+}
+
+.hh-member-card__info {
+  min-width: 0;
+  flex: 1;
+}
+
+.hh-member-card__name-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.hh-member-card__name {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #17191C;
+}
+
+.hh-verified {
+  color: #216A4B;
+  display: inline-flex;
+  align-items: center;
+}
+
+.hh-role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: #FFFFFF;
+  border: 1px solid #E6E8EB;
+  color: #626870;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.hh-role-pill.is-admin {
+  background-color: #FFF0EE;
+  border-color: #FFD8D3;
+  color: #C83E2B;
+}
+
+.hh-member-card__meta {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: #626870;
+}
+
+.hh-member-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

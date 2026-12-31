@@ -1,0 +1,65 @@
+/* ==========================================================================
+   FlatSync Authenticated App — Manrope Typography Scale
+   ========================================================================== */
+
+.fs-greeting {
+  font-family: var(--fs-font);
+  font-size: clamp(28px, 3vw, 34px);
+  font-weight: 750;
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+  color: var(--fs-text);
+}
+
+.fs-page-title {
+  font-family: var(--fs-font);
+  font-size: clamp(25px, 2.5vw, 30px);
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--fs-text);
+}
+
+.fs-section-title {
+  font-family: var(--fs-font);
+  font-size: clamp(19px, 1.8vw, 22px);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: var(--fs-text);
+}
+
+.fs-card-title {
+  font-family: var(--fs-font);
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.012em;
+  color: var(--fs-text);
+}
+
+.fs-body {
+  font-family: var(--fs-font);
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--fs-text-secondary);
+}
+
+.fs-label {
+  font-family: var(--fs-font);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fs-text-muted);
+}
+
+.fs-supporting {
+  font-family: var(--fs-font);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--fs-text-secondary);
+}

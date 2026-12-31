@@ -1,0 +1,78 @@
+{
+  "info": {
+    "name": "FlatSync Notifications API (Feature 9)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api/v1" },
+    { "key": "accessToken", "value": "" },
+    { "key": "notificationId", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{accessToken}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "List Notifications",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/notifications?unreadOnly=false&limit=20"
+      }
+    },
+    {
+      "name": "Unread Notification Count",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/notifications/unread-count"
+      }
+    },
+    {
+      "name": "Mark Notification Read",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/notifications/{{notificationId}}/read"
+      }
+    },
+    {
+      "name": "Mark All Notifications Read",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/notifications/read-all"
+      }
+    },
+    {
+      "name": "Delete Notification (Soft Delete)",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/notifications/{{notificationId}}"
+      }
+    },
+    {
+      "name": "Clear Read Notifications",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/notifications/read"
+      }
+    },
+    {
+      "name": "Get Notification Preferences",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/notifications/preferences"
+      }
+    },
+    {
+      "name": "Update Notification Preferences",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/notifications/preferences",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"messageNotifications\": true,\n  \"connectionNotifications\": true,\n  \"propertyNotifications\": true,\n  \"enquiryNotifications\": true,\n  \"systemNotifications\": true,\n  \"soundEnabled\": false\n}"
+        }
+      }
+    }
+  ]
+}

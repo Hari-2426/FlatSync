@@ -1,0 +1,55 @@
+{
+  "info": {
+    "name": "FlatSync — Feature 8 Real-Time Messaging",
+    "description": "1-to-1 flatmate conversations, property enquiries, cursor-paginated history, receipts, and unread counts.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{accessToken}}", "type": "string" }]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api/v1" },
+    { "key": "accessToken", "value": "" },
+    { "key": "conversationId", "value": "" },
+    { "key": "profileId", "value": "" },
+    { "key": "listingId", "value": "" }
+  ],
+  "item": [
+    { "name": "List Conversations", "request": { "method": "GET", "url": "{{baseUrl}}/conversations?filter=ALL" } },
+    { "name": "Search Conversations", "request": { "method": "GET", "url": "{{baseUrl}}/conversations/search?query=Bengaluru" } },
+    { "name": "Unread Count", "request": { "method": "GET", "url": "{{baseUrl}}/conversations/unread-count" } },
+    { "name": "Open Flatmate Conversation", "request": { "method": "POST", "url": "{{baseUrl}}/conversations/flatmate/{{profileId}}" } },
+    { "name": "Open Property Enquiry", "request": { "method": "POST", "url": "{{baseUrl}}/conversations/property/{{listingId}}" } },
+    { "name": "Get Message History", "request": { "method": "GET", "url": "{{baseUrl}}/conversations/{{conversationId}}/messages?limit=30" } },
+    {
+      "name": "Send Message (REST Fallback)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"conversationId\": \"{{conversationId}}\",\n  \"clientMessageId\": \"{{$guid}}\",\n  \"content\": \"Hi! Is this room still available?\"\n}" },
+        "url": "{{baseUrl}}/conversations/{{conversationId}}/messages"
+      }
+    },
+    {
+      "name": "Mark Delivered",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{ \"conversationId\": \"{{conversationId}}\", \"messageSequence\": 1 }" },
+        "url": "{{baseUrl}}/conversations/{{conversationId}}/delivered"
+      }
+    },
+    {
+      "name": "Mark Read",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{ \"conversationId\": \"{{conversationId}}\", \"messageSequence\": 1 }" },
+        "url": "{{baseUrl}}/conversations/{{conversationId}}/read"
+      }
+    },
+    { "name": "Accept Property Enquiry", "request": { "method": "PATCH", "url": "{{baseUrl}}/conversations/{{conversationId}}/accept" } },
+    { "name": "Decline Property Enquiry", "request": { "method": "PATCH", "url": "{{baseUrl}}/conversations/{{conversationId}}/decline" } }
+  ]
+}

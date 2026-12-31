@@ -1,0 +1,28 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# Local secrets — NEVER commit
+src/main/resources/application-local.properties
+.env
+.env.*
+!.env.example
+
+# IDE files
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+.settings/
+.project
+.classpath
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+
+# Uploaded user files (never commit)
+uploads/

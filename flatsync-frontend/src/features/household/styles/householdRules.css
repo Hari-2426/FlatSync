@@ -1,0 +1,71 @@
+/* House Rules */
+.hh-rules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.hh-rule-card {
+  padding: 13px 15px;
+  border-radius: 11px;
+  background-color: #FAFAFA;
+  border: 1px solid #E6E8EB;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.hh-rule-card__type {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #747B84;
+}
+
+.hh-rule-card__value {
+  font-size: 14px;
+  font-weight: 700;
+  color: #17191C;
+}
+
+.hh-rule-card__desc {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: #626870;
+}
+
+.hh-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.hh-rule-chip {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background-color: #F3F4F6;
+  border: 1px solid #E6E8EB;
+  font-size: 12px;
+  font-weight: 600;
+  color: #17191C;
+}
+
+.hh-rules-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hh-rule-edit-row {
+  display: grid;
+  grid-template-columns: 180px 180px minmax(0, 1fr) 36px;
+  gap: 8px;
+  align-items: center;
+}
+
+@media (max-width: 720px) {
+  .hh-rule-edit-row {
+    grid-template-columns: 1fr;
+  }
+}

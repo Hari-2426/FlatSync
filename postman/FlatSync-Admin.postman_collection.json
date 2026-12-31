@@ -1,0 +1,27 @@
+{
+  "info": {
+    "name": "FlatSync — Feature 14 Administration Portal",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Isolated administration APIs requiring aud=flatsync-admin JWTs."
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api/v1" },
+    { "key": "adminAccessToken", "value": "" },
+    { "key": "adminEmail", "value": "" },
+    { "key": "adminPassword", "value": "" },
+    { "key": "adminOtp", "value": "" }
+  ],
+  "item": [
+    { "name": "Admin Login (Step 1 — OTP)", "request": { "method": "POST", "url": "{{baseUrl}}/admin/auth/login", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"email\":\"{{adminEmail}}\",\"password\":\"{{adminPassword}}\"}" } } },
+    { "name": "Admin Verify OTP (Step 2)", "request": { "method": "POST", "url": "{{baseUrl}}/admin/auth/verify-otp", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"email\":\"{{adminEmail}}\",\"otp\":\"{{adminOtp}}\"}" } } },
+    { "name": "Admin Dashboard", "request": { "method": "GET", "url": "{{baseUrl}}/admin/dashboard?days=30", "header": [{ "key": "Authorization", "value": "Bearer {{adminAccessToken}}" }] } },
+    { "name": "List Administrators (SUPER_ADMIN)", "request": { "method": "GET", "url": "{{baseUrl}}/admin/administrators", "header": [{ "key": "Authorization", "value": "Bearer {{adminAccessToken}}" }] } },
+    { "name": "List Users", "request": { "method": "GET", "url": "{{baseUrl}}/admin/users", "header": [{ "key": "Authorization", "value": "Bearer {{adminAccessToken}}" }] } },
+    { "name": "List Properties", "request": { "method": "GET", "url": "{{baseUrl}}/admin/properties", "header": [{ "key": "Authorization", "value": "Bearer {{adminAccessToken}}" }] } },
+    { "name": "List Households", "request": { "method": "GET", "url": "{{baseUrl}}/admin/households", "header": [{ "key": "Authorization", "value": "Bearer {{adminAccessToken}}" }] } },
+    { "name": "List Reports", "request": { "method": "GET", "url": "{{baseUrl}}/admin/reports", "header": [{ "key": "Authorization", "value": "Bearer {{adminAccessToken}}" }] } },
+    { "name": "List Announcements", "request": { "method": "GET", "url": "{{baseUrl}}/admin/announcements", "header": [{ "key": "Authorization", "value": "Bearer {{adminAccessToken}}" }] } },
+    { "name": "Audit Logs (SUPER_ADMIN)", "request": { "method": "GET", "url": "{{baseUrl}}/admin/audit-logs", "header": [{ "key": "Authorization", "value": "Bearer {{adminAccessToken}}" }] } },
+    { "name": "Platform Settings (SUPER_ADMIN)", "request": { "method": "GET", "url": "{{baseUrl}}/admin/settings", "header": [{ "key": "Authorization", "value": "Bearer {{adminAccessToken}}" }] } }
+  ]
+}

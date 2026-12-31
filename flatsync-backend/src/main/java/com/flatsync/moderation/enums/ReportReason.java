@@ -1,0 +1,13 @@
+package com.flatsync.moderation.enums;
+
+public enum ReportReason {
+    FAKE_PROFILE,
+    FAKE_PROPERTY_LISTING,
+    SPAM,
+    HARASSMENT,
+    MISLEADING_INFORMATION,
+    INAPPROPRIATE_BEHAVIOUR,
+    SUSPICIOUS_PAYMENT_REQUEST,
+    IMPERSONATION,
+    OTHER
+}

@@ -1,0 +1,207 @@
+/* ==========================================================================
+   FlatSync — Real-Time Messaging Shell, Notification Toast & Reconnect Bar
+   Silver & Poppy design system — solid surfaces, zero gradients, Manrope.
+   ========================================================================== */
+
+.msg-page {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: calc(100dvh - var(--fs-navbar-height) - 36px);
+  min-height: 520px;
+}
+
+.msg-conn-strip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: var(--fs-radius-sm);
+  border: 1px solid var(--fs-warning-border);
+  background-color: var(--fs-warning-bg);
+  color: var(--fs-warning-text);
+  font-size: 13px;
+  font-weight: 600;
+  align-self: center;
+}
+
+.msg-conn-strip.is-restored {
+  border-color: var(--fs-success-border);
+  background-color: var(--fs-success-bg);
+  color: var(--fs-success-text);
+}
+
+.msg-conn-strip__btn {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-family: var(--fs-font);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+.msg-shell {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 356px minmax(0, 1fr);
+  background-color: var(--fs-surface);
+  border: 1px solid var(--fs-border);
+  border-radius: 18px;
+  box-shadow: var(--fs-shadow-xs);
+  overflow: hidden;
+}
+
+/* Global In-App Message Notification Toast */
+.msg-toast-notif {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 130;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 10px 10px 12px;
+  border-radius: var(--fs-radius-md);
+  background-color: var(--fs-surface);
+  border: 1px solid var(--fs-border);
+  box-shadow: var(--fs-shadow-menu);
+  max-width: min(340px, calc(100vw - 32px));
+}
+
+.msg-toast-notif__body {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--fs-font);
+  padding: 0;
+  min-width: 0;
+  flex: 1;
+}
+
+.msg-toast-notif__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--fs-radius-sm);
+  background-color: var(--fs-accent-soft);
+  color: var(--fs-accent-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.msg-toast-notif__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.msg-toast-notif__text strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--fs-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.msg-toast-notif__text small {
+  font-size: 12.5px;
+  color: var(--fs-text-secondary);
+}
+
+.msg-toast-notif__close {
+  border: none;
+  background: transparent;
+  color: var(--fs-text-muted);
+  width: 26px;
+  height: 26px;
+  border-radius: var(--fs-radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.msg-toast-notif__close:hover {
+  background-color: var(--fs-surface-secondary);
+  color: var(--fs-text);
+}
+
+/* Navbar Unread Badge */
+.fs-nav-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  margin-left: 6px;
+  border-radius: var(--fs-radius-full);
+  background-color: var(--fs-accent);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Presence Dot */
+.msg-presence {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.msg-presence__dot {
+  border-radius: var(--fs-radius-full);
+  display: inline-block;
+  flex-shrink: 0;
+  background-color: var(--fs-silver);
+}
+
+.msg-presence.is-online .msg-presence__dot {
+  background-color: #216A4B;
+}
+
+.msg-presence__label {
+  font-size: 12.5px;
+  font-weight: 550;
+  color: var(--fs-text-secondary);
+}
+
+/* Mobile Single-View Navigation */
+@media (max-width: 860px) {
+  .msg-page {
+    height: calc(100dvh - var(--fs-navbar-height-scrolled) - 16px);
+    min-height: 0;
+  }
+
+  .msg-shell {
+    grid-template-columns: 1fr;
+    border-radius: 14px;
+  }
+
+  .msg-shell .msg-chat {
+    display: none;
+  }
+
+  .msg-shell.has-active-chat .msg-sidebar {
+    display: none;
+  }
+
+  .msg-shell.has-active-chat .msg-chat {
+    display: flex;
+  }
+}

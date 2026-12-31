@@ -1,0 +1,95 @@
+{
+  "info": {
+    "name": "FlatSync — Feature 7 Find a Flatmate",
+    "description": "Flatmate discovery, visibility controls, deterministic compatibility, saved flatmates, concurrency-safe connections, blocking, and reporting.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{accessToken}}", "type": "string" }]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api/v1" },
+    { "key": "accessToken", "value": "" },
+    { "key": "profileId", "value": "" },
+    { "key": "requestId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Profile & Visibility",
+      "item": [
+        { "name": "Get My Discovery Profile", "request": { "method": "GET", "url": "{{baseUrl}}/flatmates/me" } },
+        { "name": "Get My Public Profile Preview", "request": { "method": "GET", "url": "{{baseUrl}}/flatmates/me/preview" } },
+        {
+          "name": "Update My Discovery Profile",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"intent\": \"NEEDS_ROOM\",\n  \"visibility\": \"VISIBLE\",\n  \"overrideCity\": \"Bengaluru\",\n  \"overrideMinBudget\": 12000,\n  \"overrideMaxBudget\": 20000,\n  \"showFoodPreference\": true,\n  \"showSmoking\": true,\n  \"showDrinking\": true,\n  \"showCleanliness\": true,\n  \"showSleepSchedule\": true,\n  \"showPetPreference\": true,\n  \"showGuestFrequency\": true,\n  \"showWorkingMode\": true,\n  \"showPersonality\": true\n}"
+            },
+            "url": "{{baseUrl}}/flatmates/me"
+          }
+        },
+        {
+          "name": "Toggle Visibility",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"visibility\": \"VISIBLE\" }" },
+            "url": "{{baseUrl}}/flatmates/me/visibility"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Discovery",
+      "item": [
+        { "name": "Search Flatmates (Bengaluru)", "request": { "method": "GET", "url": "{{baseUrl}}/flatmates?city=Bengaluru&sort=BEST_MATCH&page=0&size=12" } },
+        { "name": "Get Profile Details", "request": { "method": "GET", "url": "{{baseUrl}}/flatmates/{{profileId}}" } },
+        { "name": "Get Compatibility Breakdown", "request": { "method": "GET", "url": "{{baseUrl}}/flatmates/{{profileId}}/compatibility" } }
+      ]
+    },
+    {
+      "name": "Saved Flatmates",
+      "item": [
+        { "name": "List Saved Flatmates", "request": { "method": "GET", "url": "{{baseUrl}}/saved-flatmates?page=0&size=12" } },
+        { "name": "List Saved IDs", "request": { "method": "GET", "url": "{{baseUrl}}/saved-flatmates/ids" } },
+        { "name": "Save Flatmate", "request": { "method": "PUT", "url": "{{baseUrl}}/saved-flatmates/{{profileId}}" } },
+        { "name": "Unsave Flatmate", "request": { "method": "DELETE", "url": "{{baseUrl}}/saved-flatmates/{{profileId}}" } }
+      ]
+    },
+    {
+      "name": "Connections",
+      "item": [
+        { "name": "Send Connection Request", "request": { "method": "POST", "url": "{{baseUrl}}/connections/requests/{{profileId}}" } },
+        { "name": "Received Requests", "request": { "method": "GET", "url": "{{baseUrl}}/connections/requests/received" } },
+        { "name": "Sent Requests", "request": { "method": "GET", "url": "{{baseUrl}}/connections/requests/sent" } },
+        { "name": "Request Counts", "request": { "method": "GET", "url": "{{baseUrl}}/connections/requests/count" } },
+        { "name": "Accept Request", "request": { "method": "PATCH", "url": "{{baseUrl}}/connections/requests/{{requestId}}/accept" } },
+        { "name": "Decline Request", "request": { "method": "PATCH", "url": "{{baseUrl}}/connections/requests/{{requestId}}/decline" } },
+        { "name": "Cancel Request", "request": { "method": "DELETE", "url": "{{baseUrl}}/connections/requests/{{requestId}}" } },
+        { "name": "List Connections", "request": { "method": "GET", "url": "{{baseUrl}}/connections" } },
+        { "name": "Remove Connection", "request": { "method": "DELETE", "url": "{{baseUrl}}/connections/{{requestId}}" } }
+      ]
+    },
+    {
+      "name": "Moderation",
+      "item": [
+        { "name": "List Blocked Users", "request": { "method": "GET", "url": "{{baseUrl}}/blocks" } },
+        { "name": "Block User", "request": { "method": "POST", "url": "{{baseUrl}}/blocks/{{profileId}}" } },
+        { "name": "Unblock User", "request": { "method": "DELETE", "url": "{{baseUrl}}/blocks/{{profileId}}" } },
+        {
+          "name": "Submit Report",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"reportedProfileId\": \"{{profileId}}\",\n  \"reason\": \"MISLEADING_INFORMATION\",\n  \"description\": \"Example report description\"\n}" },
+            "url": "{{baseUrl}}/reports"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+package com.flatsync.dashboard.enums;
+
+public enum DashboardActionType {
+    REVIEW_SETTLEMENT,
+    REVIEW_PAYER_EXPENSE,
+    REVIEW_CORRECTION,
+    SETTLE_UP,
+    COMPLETE_TASK,
+    RESPOND_SWAP,
+    REVIEW_JOIN_REQUEST,
+    REVIEW_INVITATION,
+    REVIEW_ADMIN_TRANSFER,
+    REVIEW_CONNECTION,
+    VIEW_ENQUIRY,
+    MANAGE_LISTING
+}

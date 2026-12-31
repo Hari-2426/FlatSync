@@ -1,0 +1,414 @@
+/* ==========================================================================
+   FlatSync — Household Tasks Core Layout, Header, Summary, Tabs & Buttons
+   Silver & Poppy — solid surfaces, zero gradients, Manrope typography.
+   ========================================================================== */
+
+.tk-page {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-bottom: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.tk-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.tk-header__title {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #17191C;
+}
+
+.tk-header__sub {
+  margin: 2px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #626870;
+}
+
+/* Compact Today summary strip */
+.tk-summary {
+  padding: 13px 16px;
+  border-radius: 12px;
+  background-color: #FFFFFF;
+  border: 1px solid #E6E8EB;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.tk-summary__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tk-summary__title {
+  font-size: 13px;
+  font-weight: 800;
+  color: #17191C;
+}
+
+.tk-summary__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: #626870;
+  font-variant-numeric: tabular-nums;
+}
+
+.tk-summary__overdue {
+  color: #B4533C;
+  font-weight: 700;
+}
+
+.tk-summary__track {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background-color: #E6E8EB;
+  overflow: hidden;
+}
+
+.tk-summary__fill {
+  height: 100%;
+  border-radius: 999px;
+  background-color: #216A4B;
+}
+
+/* Horizontal Tabs */
+.tk-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 1px solid #E6E8EB;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tk-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tk-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px 11px;
+  border: none;
+  background: transparent;
+  font-family: var(--fs-font);
+  font-size: 14px;
+  font-weight: 600;
+  color: #626870;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tk-tab:hover {
+  color: #17191C;
+}
+
+.tk-tab.is-active {
+  color: #17191C;
+  font-weight: 700;
+}
+
+.tk-tab__badge {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background-color: #FFF0EE;
+  color: #C83E2B;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tk-tab__indicator {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background-color: #FF6855;
+  border-radius: 2px 2px 0 0;
+}
+
+.tk-tab-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Shared buttons & controls */
+.tk-btn-primary,
+.tk-btn-primary-sm,
+.tk-btn-secondary,
+.tk-btn-secondary-sm,
+.tk-btn-danger-sm,
+.tk-btn-danger-outline-sm,
+.tk-btn-claim {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 9px;
+  font-family: var(--fs-font);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms ease, border-color 150ms ease, opacity 150ms ease;
+}
+
+.tk-btn-primary {
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid #262B31;
+  background-color: #262B31;
+  color: #FFFFFF;
+  font-size: 13.5px;
+}
+
+.tk-btn-primary:hover:not(:disabled) {
+  background-color: #15191D;
+}
+
+.tk-btn-primary-sm {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid #262B31;
+  background-color: #262B31;
+  color: #FFFFFF;
+  font-size: 12.5px;
+}
+
+.tk-btn-secondary {
+  height: 40px;
+  padding: 0 15px;
+  border: 1px solid #E6E8EB;
+  background-color: #FFFFFF;
+  color: #17191C;
+  font-size: 13.5px;
+}
+
+.tk-btn-secondary:hover:not(:disabled) {
+  background-color: #F3F4F6;
+}
+
+.tk-btn-secondary-sm {
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid #E6E8EB;
+  background-color: #FFFFFF;
+  color: #17191C;
+  font-size: 12.5px;
+}
+
+.tk-btn-secondary-sm:hover:not(:disabled) {
+  background-color: #F3F4F6;
+}
+
+.tk-btn-danger-sm {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid #DC2626;
+  background-color: #DC2626;
+  color: #FFFFFF;
+  font-size: 12.5px;
+}
+
+.tk-btn-danger-outline-sm {
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid #FECACA;
+  background-color: #FFFFFF;
+  color: #DC2626;
+  font-size: 12.5px;
+}
+
+.tk-btn-danger-outline-sm:hover:not(:disabled) {
+  background-color: #FEE2E2;
+}
+
+.tk-btn-claim {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid #DDE1E5;
+  background-color: #FAFAFA;
+  color: #17191C;
+  font-size: 12px;
+}
+
+.tk-btn-claim:hover {
+  background-color: #F3F4F6;
+  border-color: #262B31;
+}
+
+.tk-btn-primary:disabled,
+.tk-btn-primary-sm:disabled,
+.tk-btn-secondary:disabled,
+.tk-btn-secondary-sm:disabled,
+.tk-btn-danger-sm:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.tk-icon-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #626870;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.tk-icon-btn:hover:not(:disabled) {
+  background-color: #F3F4F6;
+  color: #17191C;
+}
+
+.tk-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.tk-muted {
+  margin: 0;
+  font-size: 13px;
+  color: #626870;
+}
+
+.tk-label {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #17191C;
+}
+
+/* Segmented control */
+.tk-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 9px;
+  background-color: #F3F4F6;
+  border: 1px solid #E6E8EB;
+  flex-wrap: wrap;
+}
+
+.tk-seg__btn {
+  height: 30px;
+  padding: 0 11px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  font-family: var(--fs-font);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #626870;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.tk-seg__btn.is-active {
+  background-color: #FFFFFF;
+  color: #17191C;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.08);
+}
+
+/* Undo Toast */
+.tk-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 260;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 16px;
+  border-radius: 10px;
+  background-color: #262B31;
+  color: #FFFFFF;
+  font-family: var(--fs-font);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 12px 28px rgba(17, 24, 39, 0.2);
+}
+
+.tk-toast.is-error {
+  background-color: #B91C1C;
+}
+
+.tk-toast__undo {
+  border: none;
+  background: transparent;
+  color: #FF8E7E;
+  font-family: var(--fs-font);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.tk-toast__undo:hover {
+  text-decoration: underline;
+}
+
+/* Skeletons */
+.tk-skel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tk-skel-row {
+  height: 58px;
+  border-radius: 11px;
+  background-color: #EBEDF0;
+  animation: tkPulse 1.3s ease-in-out infinite;
+}
+
+@keyframes tkPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@media (max-width: 640px) {
+  .tk-header {
+    align-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tk-skel-row {
+    animation: none;
+  }
+  .tk-tab,
+  .tk-seg__btn {
+    transition: none;
+  }
+}
